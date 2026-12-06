@@ -1,0 +1,203 @@
+/* 기본 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 페이지 배경 및 중앙 정렬 */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 카드 스타일 */
+.card {
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 제목 */
+.title {
+  margin-bottom: 24px;
+  font-size: 1.75rem;
+  text-align: center;
+  color: #333;
+}
+
+/* 입력 영역 */
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+/* 입력창 */
+.todo-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* 입력창 포커스 시 테마 색상 강조 */
+.todo-input:focus {
+  border-color: #667eea;
+}
+
+/* 추가 버튼 */
+.add-btn {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #667eea;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* 추가 버튼 호버 효과 */
+.add-btn:hover {
+  background: #5a6fd6;
+}
+
+/* 할 일 목록 */
+.todo-list {
+  list-style: none;
+}
+
+/* 목록이 비어 있을 때 안내 문구 */
+.todo-list:empty::before {
+  content: "할 일이 없습니다.";
+  display: block;
+  padding: 24px 0;
+  text-align: center;
+  color: #aaa;
+}
+
+/* 할 일 항목 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: #f7f8fc;
+  border-radius: 8px;
+  color: #333;
+}
+
+/* 필터 버튼 영역 */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* 필터 버튼 */
+.filter-btn {
+  flex: 1;
+  padding: 8px 0;
+  font-size: 0.875rem;
+  color: #667eea;
+  background: #fff;
+  border: 1px solid #667eea;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* 현재 선택된 필터 강조 */
+.filter-btn.active {
+  color: #fff;
+  background: #667eea;
+}
+
+/* 하단 영역: 개수와 일괄 삭제 버튼 양쪽 정렬 */
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+/* 할 일 개수 표시 */
+.todo-count {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+/* 완료된 항목 삭제 버튼 */
+.clear-btn {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: #888;
+  background: transparent;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 일괄 삭제 버튼 호버 효과 */
+.clear-btn:hover:not(:disabled) {
+  color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+/* 완료 항목이 없을 때 비활성 상태 */
+.clear-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 완료 체크박스 */
+.todo-check {
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+  cursor: pointer;
+}
+
+/* 할 일 텍스트: 남은 공간 차지, 긴 단어 줄바꿈 */
+.todo-text {
+  flex: 1;
+  word-break: break-all;
+}
+
+/* 완료된 항목: 취소선 표시 */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* 삭제 버튼 */
+.delete-btn {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: #e74c3c;
+  background: transparent;
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* 삭제 버튼 호버 효과 */
+.delete-btn:hover {
+  color: #fff;
+  background: #e74c3c;
+}
